@@ -1,0 +1,22 @@
+
+services:
+  resource-monitor:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+
+    container_name: project07-resource-monitor
+
+    ports:
+      - "5000:5000"
+
+    cpus: 0.5
+    mem_limit: 256m
+    mem_reservation: 128m
+    pids_limit: 100
+
+    restart: unless-stopped
+
+    security_opt:
+      - no-new-privileges:true
+
